@@ -74,6 +74,12 @@ The platform is designed as more than a notice board. It is a living showcase of
 - **Search-ready presentation** — route-specific metadata, social previews, structured data, and static fallbacks make public pages easier to discover and share.
 - **Performance-conscious delivery** — route-level loading, optimized media, and a modern build pipeline keep the experience fast and focused.
 
+## Run locally
+
+Use Node.js 22 and npm. `npm ci` installs locked dependencies, `npm run dev` starts the preview and `npm run check` lints, builds and validates the generated pages and orientation archive.
+
+**Media stays on the site.** The [orientation section](src/components/OrientationMemeSection.jsx) requests local WebM or MP4 depending on browser support, with a local poster and no video preload. The [archive](src/components/OrientationArchivePage.jsx) uses thumbnails and full-size images linked by the [manifest](public/assets/orientation/archive/manifest.json). Keep both image sizes and the MP4 fallback when updating the archive.
+
 ## Technology
 
 | Area | Foundation |
